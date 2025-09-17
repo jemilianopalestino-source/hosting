@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi amochs</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background-color: #000;
+        font-family: 'Arial', sans-serif;
+        position: relative;
+        height: 100vh;
+        cursor: pointer;
+    }
+
+    .falling-text {
+        position: absolute;
+        color: #ff4d6d;
+        font-size: 20px;
+        pointer-events: none;
+        user-select: none;
+        animation: fall 5s linear infinite;
+        text-shadow: 0 0 5px #ff4d6d, 0 0 10px #ff4d6d;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-50px); opacity: 1; }
+        100% { transform: translateY(100vh); opacity: 0; }
+    }
+
+    .click-text {
+        position: absolute;
+        font-size: 24px;
+        font-weight: bold;
+        pointer-events: none;
+        user-select: none;
+        animation: pop 1s ease-out forwards;
+        color: #fff;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0); opacity: 1; }
+        50% { transform: scale(1.5); opacity: 1; }
+        100% { transform: scale(1); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+<script>
+    // Función para crear lluvia de "Te amo mucho, amochs"
+    function createFallingText() {
+        const text = document.createElement('div');
+        text.classList.add('falling-text');
+        text.innerText = "Te amo mucho amochis";
+        text.style.left = Math.random() * window.innerWidth + 'px';
+        text.style.animationDuration = (3 + Math.random() * 3) + 's';
+        document.body.appendChild(text);
+        setTimeout(() => { text.remove(); }, 5000);
+    }
+
+    for (let i = 0; i < 30; i++) {
+        setTimeout(createFallingText, i * 200);
+    }
+    setInterval(createFallingText, 500);
+
+    // Función para colores neón
+    function randomNeonColor() {
+        const colors = ['#FF00FF','#00FFFF','#00FF00','#FFFF00','#FF4500','#FF1493'];
+        return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    // Función para crear múltiples "Te amo" al hacer clic
+    document.addEventListener('click', function(e) {
+        for (let i = 0; i < 20; i++) {
+            const clickText = document.createElement('div');
+            clickText.classList.add('click-text');
+            clickText.innerText = "Te amo mucho";
+            clickText.style.left = (e.clientX + (Math.random() * 100 - 50)) + 'px';
+            clickText.style.top = (e.clientY + (Math.random() * 100 - 50)) + 'px';
+            clickText.style.color = randomNeonColor();
+            clickText.style.textShadow = `0 0 5px ${clickText.style.color}, 0 0 10px ${clickText.style.color}, 0 0 20px ${clickText.style.color}`;
+            document.body.appendChild(clickText);
+            setTimeout(() => { clickText.remove(); }, 1500);
+        }
+    });
+</script>
+</body>
+</html>
